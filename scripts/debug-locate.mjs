@@ -1,0 +1,13 @@
+import { readFileSync } from 'node:fs';
+import jpeg from 'jpeg-js';
+import { detectGrid, inkMap } from '../src/core/grid.js';
+import { locate } from '../src/core/locate.js';
+const r = JSON.parse(readFileSync('public/demo/result.json', 'utf8'));
+const pages = ['public/demo/page1.jpg', 'public/demo/page2.jpg'].map((f) => { const img = jpeg.decode(readFileSync(f), { useTArray: true, formatAsRGBA: true }); const grid = detectGrid(img); return { grid, ink: inkMap(img, grid) }; });
+const placed = locate(r.raw, pages);
+const cols = r.raw.pages.flatMap((p) => p.blocks.flatMap((b) => b.columns));
+console.log('AI 最後三行：', cols.slice(-3));
+console.log('第 2 頁格子：', pages[1].grid.columns.length, '行', pages[1].grid.columns.map((c) => c.length).join(','));
+const last = placed.filter((p) => p.page === 1).sort((a, b) => a.col - b.col || a.row - b.row).slice(-6);
+console.log('放到第 2 頁最後的字：', last.map((p) => `${p.ch}@行${p.col + 1}格${p.row + 1}${p.cid ? '[' + p.cid + ']' : ''}`).join(' '));
+console.log('第 2 頁第 12、13 行墨跡：', [11, 12].map((c) => pages[1].ink[c]?.map((v) => v.toFixed(1)).join(' ')));

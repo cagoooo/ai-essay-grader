@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>石門國小 AI 作文批閱助教</title>
+  <meta name="description" content="石門國小老師專用的作文批閱助教：拍照上傳手寫直書作文，AI 先照抄、再批改，每一處修正都對照原稿，由老師決定採用。使用老師自己的免費 Gemini 金鑰。" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <meta name="theme-color" content="#1d3270" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="石門國小 AI 作文批閱助教" />
+  <meta property="og:description" content="拍照上傳手寫直書作文，AI 先照抄、再批改，每一處修正都對照原稿，由老師決定採用。老師用自己的免費 Gemini 金鑰。" />
+  <meta property="og:url" content="https://cagoooo.github.io/smes-essay-grader/" />
+  <meta property="og:image" content="https://cagoooo.github.io/smes-essay-grader/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+  <a class="skip" href="#app">跳到主要內容</a>
+  <header class="topbar no-print">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#/">
+        <img src="./logo.png" alt="石門國小校徽" width="44" height="44" />
+        <span class="brand__text"><small>桃園市龍潭區石門國民小學</small><strong>AI 作文批閱助教</strong></span>
+      </a>
+      <nav class="topnav" aria-label="主要功能">
+        <a href="#/" data-nav="list">📋<span> 批改清單</span></a>
+        <a href="#/new" data-nav="new">➕<span> 新增作文</span></a>
+        <a href="#/settings" data-nav="settings">⚙️<span> 設定</span></a>
+        <button type="button" class="topnav__help" data-action="help">❓<span> 使用說明</span></button>
+      </nav>
+    </div>
+    <div id="queueBar" class="queuebar" hidden></div>
+  </header>
+
+  <main id="app" class="wrap" tabindex="-1"></main>
+
+  <footer class="site-footer no-print">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="./logo.png" alt="" width="48" height="48" />
+        <div><strong>AI 作文批閱助教</strong><span>拍照上傳手寫作文，AI 照抄、批改，老師對照原稿做最後決定。</span></div>
+      </div>
+      <ul class="footer-points">
+        <li><span class="fp-icon" aria-hidden="true">🔑</span><div><strong>用你自己的免費金鑰</strong><small>金鑰與作文只存在這台電腦，直接連 Google，不經過其他伺服器。</small></div></li>
+        <li><span class="fp-icon" aria-hidden="true">🧒</span><div><strong>請先遮住學生姓名</strong><small>免費額度的內容可能被 Google 用來改進產品，拍照前請遮住姓名、座號。</small></div></li>
+        <li><span class="fp-icon" aria-hidden="true">👩‍🏫</span><div><strong>AI 是助教，老師做決定</strong><small>AI 偶爾會看錯字，每一處修正都附原稿，請老師確認後再發還。</small></div></li>
+      </ul>
+      <nav class="footer-links" aria-label="頁尾連結">
+        <button type="button" class="footer-link" data-action="help">❓ 使用說明</button>
+        <a class="footer-link" href="#/settings">⚙️ 設定金鑰</a>
+        <button type="button" class="footer-link" data-action="demo">🎓 看示範作文</button>
+      </nav>
+    </div>
+    <div class="wrap footer-bottom">
+      <p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by
+        <a href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer" class="site-credit__author">阿凱老師</a>
+        <span class="footer-school"><span class="footer-dot" aria-hidden="true">・</span>桃園市龍潭區石門國民小學</span></p>
+      <p class="footer-ref">批改畫面構想參考 Ray's Classroom Lab「AI 助教批閱工作站」（陳耿睿老師）</p>
+      <p class="version-tag">v0.1.0 雛形</p>
+    </div>
+  </footer>
+
+  <dialog id="dialog" class="dialog"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
