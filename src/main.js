@@ -39,6 +39,10 @@ async function route() {
 }
 window.addEventListener('hashchange', route);
 
+// 頁首高度（含排隊列）給原稿區的黏住位置用
+const topbar = document.querySelector('.topbar');
+if (topbar && 'ResizeObserver' in window) new ResizeObserver(() => document.documentElement.style.setProperty('--hdr', `${topbar.offsetHeight}px`)).observe(topbar);
+
 // 排隊批改的狀態列
 const bar = document.getElementById('queueBar');
 function renderBar(s) {
@@ -46,13 +50,13 @@ function renderBar(s) {
   if (s.running) {
     bar.hidden = false;
     bar.innerHTML = '';
-    bar.append(h('div.wrap', {}, h('span.spin'), ' AI 正在背景批改，請保持這個頁面開著（可以先核對已完成的作文）。',
+    bar.append(h('div.wrap', {}, h('span.spin'), ' AI 正在背景批改，請保持這個頁面開著', h('span.qb-extra', {}, '（可以先核對已完成的作文）'), '。',
       h('button.btn.btn--sm', { type: 'button', onclick: () => pause('老師按了暫停') }, '⏸ 暫停')));
   } else if (s.pauseReason) {
     bar.hidden = false;
     bar.innerHTML = '';
     bar.append(h('div.wrap', {}, '⚠️ 批改暫停：', s.pauseReason,
-      settings.apiKey ? h('button.btn.btn--sm', { type: 'button', onclick: () => resume() }, '▶ 繼續批改') : h('a.btn.btn--sm', { href: '#/settings' }, '去設定金鑰')));
+      settings.apiKey ? h('button.btn.btn--sm', { type: 'button', onclick: () => resume() }, '▶ 繼續批改') : h('a.btn.btn--sm', { href: '#/settings' }, '去設定', h('span.qb-extra', {}, '金鑰'))));
   } else bar.hidden = true;
 }
 onQueue(renderBar);

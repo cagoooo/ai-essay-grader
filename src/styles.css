@@ -29,10 +29,10 @@ button { cursor: pointer; }
 /* 頁首 */
 .topbar { background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
 .topbar__inner { display: flex; align-items: center; gap: 16px; min-height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; min-width: 0; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; min-width: 0; flex: 1 1 auto; }
 .brand img { border-radius: 10px; flex: none; }
 .brand__text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
-.brand__text small { font-size: var(--fs-xs); opacity: .8; }
+.brand__text small { font-size: var(--fs-xs); opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand__text strong { font-size: var(--fs-lg); letter-spacing: .02em; white-space: nowrap; }
 .topnav { margin-left: auto; display: flex; gap: 4px; }
 .topnav a, .topnav button { color: #fff; text-decoration: none; background: transparent; border: 0; padding: 9px 14px; border-radius: 10px; font-size: var(--fs-base); white-space: nowrap; }
@@ -40,6 +40,8 @@ button { cursor: pointer; }
 .topnav a.active { background: rgba(255,255,255,.2); font-weight: 700; }
 .queuebar { background: var(--sky-soft); color: var(--navy); border-bottom: 1px solid #c9e1f3; }
 .queuebar .wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; font-size: var(--fs-sm); }
+.queuebar .btn--sm { margin-left: auto; }
+.btn .qb-extra { margin-left: -6px; } /* 按鈕內文字不要多一個間距 */
 .queuebar.paused { background: var(--orange-soft); color: #7a4300; border-color: #f2d3a8; }
 
 main { flex: 1; padding-top: clamp(16px, 2.5vw, 28px); padding-bottom: 40px; outline: none; }
@@ -61,7 +63,8 @@ h3 { font-size: var(--fs-md); margin: 0 0 8px; }
 .btn--primary:hover { background: var(--navy-2); }
 .btn--red { background: var(--red); border-color: var(--red); color: #fff; }
 .btn--ghost { background: transparent; }
-.btn--sm { min-height: 36px; padding: 5px 12px; font-size: var(--fs-sm); }
+.btn--sm { min-height: 36px; padding: 5px 12px; font-size: var(--fs-sm); white-space: nowrap; }
+input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--navy); vertical-align: -4px; margin: 0 4px 0 0; }
 label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: var(--fs-sm); }
 .field small { font-weight: 400; color: var(--muted); }
 input[type=text], input[type=password], input[type=number], select, textarea { min-height: 44px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: var(--fs-base); width: 100%; }
@@ -107,10 +110,10 @@ textarea { resize: vertical; line-height: 1.7; }
 .review { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr) minmax(360px, 34%); align-items: start; }
 .review__head { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .review__head h1 { margin: 0; font-size: var(--fs-lg); }
-.viewer { position: sticky; top: 84px; }
+.viewer { position: sticky; top: calc(var(--hdr, 64px) + 12px); }
 .viewer__tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; align-items: center; }
 .viewer__stage { position: relative; background: #2a2f3a; border-radius: var(--radius); overflow: hidden; }
-.viewer__stage img { display: block; width: 100%; height: auto; max-height: calc(100vh - 170px); object-fit: contain; }
+.viewer__stage img { display: block; width: 100%; height: auto; max-height: calc(100vh - var(--hdr, 64px) - 110px); object-fit: contain; }
 .viewer__stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ov-box { fill: rgba(214, 43, 48, .10); stroke: var(--red); stroke-width: 4; cursor: pointer; }
 .ov-box.ign { fill: transparent; stroke: #9aa0aa; stroke-dasharray: 8 6; }
@@ -152,6 +155,8 @@ textarea { resize: vertical; line-height: 1.7; }
 .essay-text ins { color: var(--red); text-decoration: none; font-weight: 700; }
 .essay-text .good { background: linear-gradient(transparent 62%, rgba(47,125,79,.22) 0); }
 .note { font-family: var(--f-ui); font-size: var(--fs-sm); color: var(--red); margin: -6px 0 14px; text-indent: 0; }
+.note label { white-space: nowrap; }
+.note input { min-width: 0; }
 details.dropped { font-size: var(--fs-sm); color: var(--muted); }
 
 /* 對話框、提示 */
@@ -186,14 +191,27 @@ details.dropped { font-size: var(--fs-sm); color: var(--muted); }
 .version-tag { background: rgba(255,255,255,.7); border: 1px solid #cfd6e4; border-radius: 999px; padding: 2px 12px; font-size: var(--fs-xs); }
 
 /* 平板與手機 */
+/* iPad 橫放（1024～1180）也維持左右並排：一邊看原稿、一邊核對 */
 @media (max-width: 1100px) {
-  .review { grid-template-columns: 1fr; }
-  .viewer { position: static; }
-  .viewer__stage img { max-height: 75vh; } /* 紅框圖層用同樣的置中縮放（meet），限制高度也不會錯位 */
+  .review { grid-template-columns: minmax(0, 1fr) minmax(320px, 40%); }
   .footer-inner { grid-template-columns: 1fr 1fr; }
   .footer-points { grid-column: 1 / -1; grid-row: 2; }
 }
+@media (max-width: 900px) {
+  .topnav a, .topnav button { padding: 9px 10px; }
+  .topnav a[data-nav=settings] span, .topnav__help span { display: none; } /* 平板直放：設定、說明只留圖示，頁首才放得下 */
+  .topnav a[data-nav=settings], .topnav__help { font-size: 1.2rem; }
+  .review { grid-template-columns: 1fr; }
+  .viewer { position: static; }
+  .viewer__stage img { max-height: 75vh; } /* 紅框圖層用同樣的置中縮放（meet），限制高度也不會錯位 */
+}
 @media (max-width: 720px) {
+  .queuebar .wrap { gap: 6px 10px; padding-top: 5px; padding-bottom: 5px; font-size: var(--fs-xs); line-height: 1.5; }
+  .queuebar .btn--sm { min-height: 34px; padding: 3px 10px; }
+  .qb-extra { display: none; }
+  .strip-scroll { max-height: 150px; }
+  .dialog__body { padding: 18px 16px; }
+  .dialog__foot { padding: 10px 16px 14px; }
   .topbar__inner { min-height: 56px; gap: 8px; }
   .brand__text small { display: none; }
   .brand__text strong { font-size: var(--fs-md); }
@@ -208,6 +226,11 @@ details.dropped { font-size: var(--fs-sm); color: var(--muted); }
   .footer-school { display: block; }
   .fix { grid-template-columns: 1fr; }
   .fix__strip { flex-direction: row; justify-content: space-between; }
+}
+@media (max-width: 520px) {
+  .pages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pcard { padding: 8px; gap: 6px; }
+  .pcard__tools .btn--sm { padding: 4px 8px; }
 }
 @media (max-width: 460px) {
   .topnav a[data-nav=list] { display: none; } /* 點左上圖示一樣回清單，騰出空間給標題 */

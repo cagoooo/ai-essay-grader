@@ -34,7 +34,12 @@ const CSS = `
   .printbar { display: none !important; }
   .sheet { box-shadow: none; margin: 0; width: auto; min-height: auto; page-break-after: always; }
 }
-@media (max-width: 860px) { .sheet { width: auto; padding: 16px; min-height: 0; } }
+@media screen and (max-width: 860px) {
+  .sheet { width: auto; padding: 16px; min-height: 0; }
+  .sheet td { white-space: normal !important; word-break: break-all; }
+  .sheet td:first-child { white-space: nowrap !important; word-break: normal; }
+  .practice small { font-size: 10pt; }
+}
 `;
 
 export async function renderPrint(root, id) {
