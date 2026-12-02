@@ -1,5 +1,5 @@
 // 作文資料存在瀏覽器的 IndexedDB（只在這台裝置，不上傳）。
-const DB = 'smes-essay-grader';
+const DB = 'ai-essay-grader';
 const STORE = 'essays';
 let dbp = null;
 

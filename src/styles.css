@@ -1,4 +1,4 @@
-/* 石門國小 AI 作文批閱助教 — 配色取自校徽：深藍、紅（也是批改紅筆）、天藍 */
+/* AI 作文批閱助教 — 配色：深藍、紅（批改紅筆）、天藍 */
 :root {
   --navy: #1d3270; --navy-2: #2b4a9a; --sky: #6fb7e6; --sky-soft: #e6f2fb;
   --red: #d62b30; --red-soft: #fdecec; --orange: #c9700f; --orange-soft: #fff3e0;
@@ -30,7 +30,7 @@ button { cursor: pointer; }
 .topbar { background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
 .topbar__inner { display: flex; align-items: center; gap: 16px; min-height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; min-width: 0; }
-.brand img { border-radius: 50%; background: #fff; flex: none; }
+.brand img { border-radius: 10px; flex: none; }
 .brand__text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
 .brand__text small { font-size: var(--fs-xs); opacity: .8; }
 .brand__text strong { font-size: var(--fs-lg); letter-spacing: .02em; white-space: nowrap; }
@@ -167,7 +167,7 @@ details.dropped { font-size: var(--fs-sm); color: var(--muted); }
 .site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--navy), var(--sky), var(--red)); }
 .footer-inner { display: grid; gap: 22px; grid-template-columns: 1.1fr 2fr .9fr; padding-top: 30px; padding-bottom: 22px; }
 .footer-brand { display: flex; gap: 12px; align-items: flex-start; }
-.footer-brand img { border-radius: 50%; background: #fff; box-shadow: var(--shadow); flex: none; }
+.footer-brand img { border-radius: 12px; box-shadow: var(--shadow); flex: none; }
 .footer-brand strong { display: block; font-size: var(--fs-md); color: var(--navy); }
 .footer-brand span { color: var(--muted); font-size: var(--fs-sm); }
 .footer-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); }
@@ -210,7 +210,7 @@ details.dropped { font-size: var(--fs-sm); color: var(--muted); }
   .fix__strip { flex-direction: row; justify-content: space-between; }
 }
 @media (max-width: 460px) {
-  .topnav a[data-nav=list] { display: none; } /* 點校徽一樣回清單，騰出空間給標題 */
+  .topnav a[data-nav=list] { display: none; } /* 點左上圖示一樣回清單，騰出空間給標題 */
   .brand__text strong { font-size: var(--fs-base); }
 }
 

@@ -1,7 +1,7 @@
 // 設定與金鑰：只存在這台裝置的瀏覽器（localStorage），不會上傳。
 import { DEFAULT_MODEL } from './gemini.js';
 
-const K = 'smesEssay.';
+const K = 'aiEssay.';
 const get = (k, d) => { try { const v = localStorage.getItem(K + k); return v == null ? d : JSON.parse(v); } catch { return d; } };
 const set = (k, v) => { try { localStorage.setItem(K + k, JSON.stringify(v)); } catch { /* 空間不足或隱私模式 */ } };
 

@@ -62,6 +62,7 @@ renderBar(queueState());
 export function showHelp() {
   openDialog(h('div', { html: `
     <h2>使用說明</h2>
+    <p class="notice notice--info">這是個人製作的<b>試用版</b>小工具，讓老師試試 AI 批改手寫作文的品質；AI 會看錯字，請一定對照原稿確認。</p>
     <h3>第一次使用：申請免費的 Gemini 金鑰（約 3 分鐘）</h3>
     <ol>
       <li>用<b>個人 Gmail 帳號</b>登入 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio 金鑰頁</a>。<br><b>不要用學校信箱</b>：學校帳號常沒有免費額度。</li>

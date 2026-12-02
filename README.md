@@ -1,4 +1,6 @@
-# 石門國小 AI 作文批閱助教（v0.1.0 雛形）
+# AI 作文批閱助教（v0.1.1 試用版）
+
+> 個人製作的小工具，讓老師試用看看 AI 批改手寫作文的品質；不是任何學校的正式做法。
 
 拍照上傳手寫直書作文，AI 先「照抄」、再「批改」，每一處修正都對照原稿格子，由老師決定採用。
 老師使用**自己的免費 Gemini 金鑰**，金鑰與作文只存在老師的瀏覽器，直接連 Google，不經過其他伺服器。
@@ -39,9 +41,9 @@ node scripts/test-grid.mjs                                               # 格�
 | `src/core/store.js` | IndexedDB（作文照片與批改紀錄） |
 | `src/ui/*` | 清單、新增、設定、核對、列印畫面 |
 
-試驗紀錄與數據見上一層的 `石門國小版_AI作文批閱_開發規劃.md` 與 `recognition-test/`。
+試驗紀錄與數據見上一層的 `recognition-test/`。
 
 ---
 
-Made with ❤️ by [阿凱老師](https://cagoooo.github.io/Akai/)・桃園市龍潭區石門國民小學
+Made with ❤️ by [阿凱老師](https://cagoooo.github.io/Akai/)
 批改畫面構想參考 Ray's Classroom Lab「AI 助教批閱工作站」（陳耿睿老師）
